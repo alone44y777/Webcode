@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="black-red">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Empire Source Code Extracter</title>
+  <meta name="description" content="A Project of Dark Empire Tech to Provide Free Tools for All Members. Extract frontend code, preview full websites, learn AI redesign, and understand frontend security." />
+  <link id="faviconLink" rel="icon" type="image/png" href="assets/logo.png" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="assets/logo.png" />
+  <meta property="og:title" content="Dark Empire Source Code Extracter" />
+  <meta property="og:description" content="Free educational frontend extractor, full live preview, and AI workflow tool by Dark Empire Tech." />
+  <meta property="og:image" content="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Corner Cyber Bar with PROPER Theme & Language Dropdown Buttons -->
+    <header class="cyber-topbar">
+      <div class="ctrl-group">
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          <span id="apiStatusLabel" data-i18n="apiReady">API Ready</span>
+        </span>
+        <button id="toggleSettingsBtn" type="button" class="tab-btn" data-i18n="apiConfig">API Config</button>
+      </div>
+
+      <div class="ctrl-group">
+        <!-- Proper Theme Button & Menu -->
+        <div class="cyber-dropdown-wrap">
+          <button id="themeDropBtn" type="button" class="cyber-drop-btn" aria-haspopup="true" aria-expanded="false">
+            <span id="currentThemeSwatch" class="swatch-pair" style="width:14px;height:14px;background:linear-gradient(135deg,#070709 50%,#ff2442 50%);"></span>
+            <span id="currentThemeLabel">Themes</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="themeDropMenu" class="cyber-dropdown-menu hidden" role="menu">
+            <button type="button" class="cyber-dropdown-item theme-option active" data-theme="black-red" data-label="Black + Red" data-swatch="linear-gradient(135deg,#070709 50%,#ff2442 50%)">
+              <span>Black + Red</span>
+              <span class="swatch-pair" style="background:linear-gradient(135deg,#070709 50%,#ff2442 50%);"></span>
+            </button>
+            <button type="button" class="cyber-dropdown-item theme-option" data-theme="yellow-orange" data-label="Yellow + Orange" data-swatch="linear-gradient(135deg,#ffd60a 50%,#ff7b00 50%)">
+              <span>Yellow + Orange</span>
+              <span class="swatch-pair" style="background:linear-gradient(135deg,#ffd60a 50%,#ff7b00 50%);"></span>
+            </button>
+            <button type="button" class="cyber-dropdown-item theme-option" data-theme="pink-purple" data-label="Pink + Purple" data-swatch="linear-gradient(135deg,#ff3cac 50%,#784ba0 50%)">
+              <span>Pink + Purple</span>
+              <span class="swatch-pair" style="background:linear-gradient(135deg,#ff3cac 50%,#784ba0 50%);"></span>
+            </button>
+            <button type="button" class="cyber-dropdown-item theme-option" data-theme="black-neonblue" data-label="Black + Neon Blue" data-swatch="linear-gradient(135deg,#04070f 50%,#00d9ff 50%)">
+              <span>Black + Neon Blue</span>
+              <span class="swatch-pair" style="background:linear-gradient(135deg,#04070f 50%,#00d9ff 50%);"></span>
+            </button>
+            <button type="button" class="cyber-dropdown-item theme-option" data-theme="brown-white" data-label="Brown + White" data-swatch="linear-gradient(135deg,#7f4f24 50%,#faf6f0 50%)">
+              <span>Brown + White</span>
+              <span class="swatch-pair" style="background:linear-gradient(135deg,#7f4f24 50%,#faf6f0 50%);"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Proper Language Button & Menu -->
+        <div class="cyber-dropdown-wrap">
+          <button id="langDropBtn" type="button" class="cyber-drop-btn" aria-haspopup="true" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="currentLangLabel">English</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="langDropMenu" class="cyber-dropdown-menu hidden" role="menu">
+            <button type="button" class="cyber-dropdown-item lang-option active" data-lang="en" data-label="English">
+              <span>English</span>
+              <span style="font-size:0.68rem;font-family:'JetBrains Mono',monospace;color:var(--empire-color);">EN</span>
+            </button>
+            <button type="button" class="cyber-dropdown-item lang-option" data-lang="roman" data-label="Roman Urdu">
+              <span>Roman Urdu</span>
+              <span style="font-size:0.68rem;font-family:'JetBrains Mono',monospace;color:var(--empire-color);">RU</span>
+            </button>
+            <button type="button" class="cyber-dropdown-item lang-option" data-lang="ur" data-label="اردو">
+              <span>اردو (Urdu)</span>
+              <span style="font-size:0.68rem;font-family:'JetBrains Mono',monospace;color:var(--empire-color);">UR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible API & Logo Settings -->
+    <section id="settingsPanel" class="empire-box hidden" style="padding:18px 20px;margin-bottom:18px;">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+        <div style="flex:1 1 320px;">
+          <label for="apiBase" style="display:block;font-size:0.74rem;color:var(--muted);margin-bottom:6px;" data-i18n="endpointLabel">Inspect API Endpoint</label>
+          <input id="apiBase" type="text" class="empire-input" style="width:100%;" />
+        </div>
+        <button id="resetApiBtn" type="button" class="empire-btn" data-i18n="resetDefault">Reset Default</button>
+      </div>
+    </section>
+
+    <!-- Hero Banner with Real Decorated Logo + Sensor Motion Lines -->
+    <section class="empire-box hero-banner">
+      <span class="hud-tag">SYS // DE-V2.0</span>
+      <div class="sensor-scan-line" aria-hidden="true"></div>
+
+      <!-- Decorated Real Logo -->
+      <div class="logo-orbit-wrap">
+        <div class="orbit-ring orbit-ring-1" aria-hidden="true"></div>
+        <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
+        <div class="orbit-ring orbit-ring-3" aria-hidden="true"></div>
+        <div class="logo-core">
+          <img id="brandLogoImg" src="assets/logo.png" alt="Dark Empire Logo" />
+        </div>
+      </div>
+
+      <!-- Big Title with Sensor Motion Lines -->
+      <div class="hero-title-sensor">
+        <span class="sensor-side-lines left" aria-hidden="true"></span>
+        <h1 class="hero-main-title">
+          <span class="empire-brand-token">Dark Empire</span> Source Code Extracter
+        </h1>
+        <span class="sensor-side-lines right" aria-hidden="true"></span>
+      </div>
+
+      <p id="heroTagline" class="hero-tagline"></p>
+    </section>
+
+    <!-- Main Working Model -->
+    <main class="empire-box" style="padding:22px 20px;margin-bottom:20px;">
+      <span class="hud-tag">MODULE // EXTRACTOR</span>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;">
+        <input id="targetUrl" type="text" value="https://example.com" class="empire-input" style="flex:1 1 280px;" data-i18n-placeholder="urlPlaceholder" placeholder="Enter website URL (e.g. https://example.com)" />
+        <button id="deepToggleBtn" type="button" class="empire-btn" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">
+          <span id="deepDot" style="width:8px;height:8px;border-radius:50%;background:var(--accent-2);"></span>
+          <span id="deepText" data-i18n="deepOn">DEEP JS: ON</span>
+        </button>
+        <button id="runBtn" type="button" class="empire-btn empire-btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span id="runBtnText" data-i18n="extractBtn">Extract Code</span>
+        </button>
+      </div>
+
+      <!-- Quick Scan & Status -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:0.78rem;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+          <span style="color:var(--muted);font-weight:600;" data-i18n="quickScan">Quick scan:</span>
+          <div id="quickTargetsContainer" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <div id="statusBar" style="color:var(--muted);font-family:'JetBrains Mono',monospace;word-break:break-word;"></div>
+      </div>
+
+      <!-- History Chips -->
+      <div id="historyRow" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:0.75rem;">
+        <span style="color:var(--muted);font-weight:600;" data-i18n="recentLabel">Recent:</span>
+        <div id="historyChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <button id="clearHistoryBtn" type="button" class="tab-btn" style="margin-inline-start:auto;padding:3px 10px;font-size:0.7rem;" data-i18n="clearHistory">Clear</button>
+      </div>
+
+      <!-- Loading Banner -->
+      <div id="loadingBanner" class="empire-subcard hidden" style="margin-top:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+        <div style="width:18px;height:18px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%;animation:spinSlow 0.8s linear infinite;"></div>
+        <span id="loadingStepText" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent-2);">Scanning...</span>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="errorBanner" class="empire-subcard hidden" style="margin-top:14px;padding:12px 16px;border-top-color:var(--danger);">
+        <strong style="color:var(--danger);font-size:0.82rem;">Extraction Error:</strong>
+        <div id="errorText" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;margin-top:4px;word-break:break-word;"></div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:18px;">
+        <div class="empire-subcard" style="padding:12px 14px;">
+          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);" data-i18n="kpiStatus">HTTP Status</div>
+          <div id="kpiStatus" style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:700;margin-top:4px;">—</div>
+        </div>
+        <div class="empire-subcard" style="padding:12px 14px;">
+          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);" data-i18n="kpiResponse">Response</div>
+          <div id="kpiTime" style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent-2);margin-top:4px;">—</div>
+        </div>
+        <div class="empire-subcard" style="padding:12px 14px;">
+          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);" data-i18n="kpiSize">HTML Size</div>
+          <div id="kpiSize" style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:700;margin-top:4px;">—</div>
+        </div>
+        <div class="empire-subcard" style="padding:12px 14px;">
+          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);" data-i18n="kpiApis">Detected APIs</div>
+          <div id="kpiApis" style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent);margin-top:4px;">0</div>
+        </div>
+        <div class="empire-subcard" style="padding:12px 14px;">
+          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);" data-i18n="kpiAssets">CSS / JS Assets</div>
+          <div id="kpiAssets" style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--warn);margin-top:4px;">0</div>
+        </div>
+        <div class="empire-subcard" style="padding:12px 14px;">
+          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);" data-i18n="kpiMedia">Logos / Socials</div>
+          <div id="kpiMedia" style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--success);margin-top:4px;">0</div>
+        </div>
+      </div>
+
+      <!-- Tech Hints -->
+      <div id="techHintsRow" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;">
+        <span style="font-size:0.74rem;color:var(--muted);font-weight:600;" data-i18n="techDetected">Detected Tech:</span>
+        <div id="techHintsContainer" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <!-- Tabs & Global Downloads -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+        <nav style="display:flex;flex-wrap:wrap;gap:6px;" role="tablist">
+          <button type="button" data-tab="source" class="tab-btn active" data-i18n="tabSource">Source Code</button>
+          <button type="button" data-tab="preview" class="tab-btn" data-i18n="tabPreview">Live Preview</button>
+          <button type="button" data-tab="split" class="tab-btn" data-i18n="tabSplit">Split View</button>
+          <button type="button" data-tab="ai" class="tab-btn" data-i18n="tabAi">AI Prompts</button>
+          <button type="button" data-tab="apis" class="tab-btn"><span data-i18n="tabApis">APIs</span> (<span id="tabApiBadge">0</span>)</button>
+          <button type="button" data-tab="assets" class="tab-btn"><span data-i18n="tabAssets">Assets</span> (<span id="tabAssetBadge">0</span>)</button>
+          <button type="button" data-tab="media" class="tab-btn"><span data-i18n="tabMedia">Logos & Socials</span> (<span id="tabMediaBadge">0</span>)</button>
+          <button type="button" data-tab="security" class="tab-btn" data-i18n="tabSecurity">Security Guide</button>
+          <button type="button" data-tab="meta" class="tab-btn" data-i18n="tabMeta">Metadata & JSON</button>
+        </nav>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button id="copyCodeBtn" type="button" class="tab-btn" data-i18n="copyHtml">Copy HTML</button>
+          <button id="downloadHtmlBtn" type="button" class="tab-btn" style="color:var(--accent-2);" data-i18n="saveHtml">Save .HTML</button>
+          <button id="downloadZipBtn" type="button" class="tab-btn" style="color:var(--empire-color);" data-i18n="saveZip">Save .ZIP</button>
+          <button id="downloadJsonBtn" type="button" class="tab-btn" style="color:var(--success);" data-i18n="saveJson">Save .JSON</button>
+        </div>
+      </div>
+
+      <!-- TAB: SOURCE CODE -->
+      <section id="tab-source" class="tab-panel" style="margin-top:14px;">
+        <div class="empire-subcard" style="overflow:hidden;">
+          <div style="padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:8px;flex:1 1 220px;max-width:360px;">
+              <input id="codeSearchInput" type="text" class="empire-input" style="width:100%;padding:6px 10px;font-size:0.76rem;" data-i18n-placeholder="searchCodePlaceholder" placeholder="Search inside source code..." />
+              <span id="codeMatchCount" style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap;"></span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <span id="codeLinesMeta" style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted);">0 lines</span>
+              <button id="beautifyBtn" type="button" class="tab-btn" data-i18n="beautify">Beautify</button>
+              <button id="wrapToggleBtn" type="button" class="tab-btn" data-i18n="wrapOn">Wrap: ON</button>
+              <button id="highlightToggleBtn" type="button" class="tab-btn" data-i18n="highlightOn">Highlight: ON</button>
+            </div>
+          </div>
+          <pre id="sourceOutput" class="code-viewer code-wrap">// Enter a target website URL above and click "Extract Code".</pre>
+        </div>
+      </section>
+
+      <!-- TAB: FULL SCROLLABLE LIVE PREVIEW -->
+      <section id="tab-preview" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="empire-subcard" style="overflow:hidden;">
+          <div style="padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--border);">
+            <span id="previewUrlLabel" style="font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:360px;">No preview loaded</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <button type="button" class="tab-btn vp-btn active" data-vp="100%" data-i18n="desktop">Desktop</button>
+              <button type="button" class="tab-btn vp-btn" data-vp="768px" data-i18n="tablet">Tablet</button>
+              <button type="button" class="tab-btn vp-btn" data-vp="375px" data-i18n="mobile">Mobile</button>
+              <button id="tallPreviewBtn" type="button" class="tab-btn" style="color:var(--accent-2);">Tall: 1200px</button>
+              <button id="fullscreenBtn" type="button" class="tab-btn" style="color:var(--empire-color);" data-i18n="fullscreen">Fullscreen</button>
+              <button id="reloadPreviewBtn" type="button" class="tab-btn" data-i18n="reload">Reload</button>
+              <a id="openOriginalLink" href="https://example.com" target="_blank" rel="noopener noreferrer" class="tab-btn" style="color:var(--success);">Open Original ↗</a>
+            </div>
+          </div>
+          <div style="padding:14px;background:var(--bg-code);display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <iframe id="previewFrame" class="preview-iframe" scrolling="yes" sandbox="allow-same-origin allow-forms" title="Full Scrollable Website Preview"></iframe>
+            <p style="font-size:0.72rem;color:var(--muted);margin:0;text-align:center;" data-i18n="previewNote">Scroll inside the frame to inspect the full page. Use "Open Original ↗" if a site blocks scripts or embeds.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SPLIT VIEW -->
+      <section id="tab-split" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="split-grid">
+          <div class="empire-subcard" style="overflow:hidden;">
+            <div style="padding:8px 12px;border-bottom:1px solid var(--border);font-size:0.76rem;font-weight:700;" data-i18n="tabPreview">Live Preview</div>
+            <iframe id="splitPreviewFrame" class="preview-iframe" scrolling="yes" style="height:600px;border:none;" sandbox="allow-same-origin allow-forms" title="Split Preview"></iframe>
+          </div>
+          <div class="empire-subcard" style="overflow:hidden;">
+            <div style="padding:8px 12px;border-bottom:1px solid var(--border);font-size:0.76rem;font-weight:700;" data-i18n="tabSource">Source Code</div>
+            <pre id="splitCodeOutput" class="code-viewer code-wrap" style="height:600px;max-height:600px;">// Extracted source code will appear here in Split View.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: AI PROMPTS -->
+      <section id="tab-ai" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="empire-subcard" style="padding:18px;">
+          <h2 style="margin:0;font-size:1rem;font-weight:800;" data-i18n="aiHeading">Student AI Learning Workflow</h2>
+          <p style="font-size:0.82rem;color:var(--muted);margin:6px 0 14px;" data-i18n="aiSub"></p>
+          <div id="aiPromptGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
+          <div style="margin-top:16px;padding:14px;background:var(--bg-code);border:1px solid var(--border);">
+            <div id="selectedPromptText" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#e2e8f0;line-height:1.55;"></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button id="copyPromptCodeBtn" type="button" class="empire-btn empire-btn-primary" data-i18n="copyPromptCode">Copy Prompt + Code</button>
+            <button id="copyPromptOnlyBtn" type="button" class="empire-btn" data-i18n="copyPromptOnly">Copy Prompt Only</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: APIS -->
+      <section id="tab-apis" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="empire-subcard" style="overflow:hidden;">
+          <div style="padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);">
+            <input id="apiFilterInput" type="text" class="empire-input" style="flex:1 1 220px;max-width:340px;padding:6px 10px;font-size:0.76rem;" data-i18n-placeholder="filterApis" placeholder="Filter detected API endpoints..." />
+            <button id="copyAllApisBtn" type="button" class="tab-btn" data-i18n="copyAllApis">Copy All APIs</button>
+          </div>
+          <ul id="apiList" style="list-style:none;margin:0;padding:0;max-height:460px;overflow:auto;">
+            <li style="padding:20px;text-align:center;color:var(--muted);font-size:0.84rem;">No API endpoints detected yet.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB: ASSETS -->
+      <section id="tab-assets" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="empire-subcard" style="overflow:hidden;">
+          <div style="padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);">
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="tab-btn asset-filter-btn active" data-asset-filter="all">All</button>
+              <button type="button" class="tab-btn asset-filter-btn" data-asset-filter="css">CSS</button>
+              <button type="button" class="tab-btn asset-filter-btn" data-asset-filter="js">JS</button>
+            </div>
+            <input id="assetSearchInput" type="text" class="empire-input" style="flex:1 1 200px;max-width:300px;padding:6px 10px;font-size:0.76rem;" data-i18n-placeholder="filterAssets" placeholder="Filter asset URLs..." />
+          </div>
+          <ul id="assetList" style="list-style:none;margin:0;padding:0;max-height:460px;overflow:auto;">
+            <li style="padding:20px;text-align:center;color:var(--muted);font-size:0.84rem;">No CSS/JS assets found.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB: LOGOS & SOCIALS -->
+      <section id="tab-media" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="split-grid">
+          <div class="empire-subcard" style="overflow:hidden;">
+            <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
+              <strong style="font-size:0.8rem;" data-i18n="logosTitle">Logos & Icons</strong>
+              <span id="logoCountLabel" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">0</span>
+            </div>
+            <div id="logosContainer" style="padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;max-height:420px;overflow:auto;"></div>
+          </div>
+          <div class="empire-subcard" style="overflow:hidden;">
+            <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
+              <strong style="font-size:0.8rem;" data-i18n="socialsTitle">Social Links</strong>
+              <span id="socialCountLabel" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">0</span>
+            </div>
+            <ul id="socialsContainer" style="list-style:none;margin:0;padding:0;max-height:420px;overflow:auto;"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SECURITY GUIDE -->
+      <section id="tab-security" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="empire-subcard" style="padding:18px;">
+          <h2 style="margin:0;font-size:1rem;font-weight:800;color:var(--empire-color);" data-i18n="secTitle">Frontend Exposure & Security Awareness</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 16px;" data-i18n="secIntro"></p>
+
+          <h3 style="margin:0 0 10px;font-size:0.85rem;font-weight:700;" data-i18n="secExposedTitle">What Was Exposed in This Scan</h3>
+          <div id="secExposedList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:18px;"></div>
+
+          <h3 style="margin:0 0 10px;font-size:0.85rem;font-weight:700;" data-i18n="secTipsTitle">How to Protect Your Own Websites</h3>
+          <div style="display:grid;gap:8px;font-size:0.82rem;line-height:1.5;">
+            <div class="empire-subcard" style="padding:11px 14px;" data-i18n="secTip1"></div>
+            <div class="empire-subcard" style="padding:11px 14px;" data-i18n="secTip2"></div>
+            <div class="empire-subcard" style="padding:11px 14px;" data-i18n="secTip3"></div>
+            <div class="empire-subcard" style="padding:11px 14px;" data-i18n="secTip4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: METADATA & JSON -->
+      <section id="tab-meta" class="tab-panel hidden" style="margin-top:14px;">
+        <div class="empire-subcard" style="overflow:hidden;">
+          <div style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="tab-btn json-mode-btn active" data-json-mode="summary">Summary</button>
+              <button type="button" class="tab-btn json-mode-btn" data-json-mode="raw">Full Raw JSON</button>
+            </div>
+            <button id="copyJsonBtn" type="button" class="tab-btn">Copy JSON</button>
+          </div>
+          <pre id="metaOutput" class="code-viewer code-wrap">// Metadata & JSON summary will appear here after extraction.</pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tool Details Box -->
+    <section class="empire-box" style="padding:22px;margin-bottom:20px;">
+      <span class="hud-tag">INFO // DETAILS</span>
+      <h2 style="margin:0 0 14px;font-family:'Orbitron','Inter',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:0.04em;" data-i18n="detailsHeading">Tool Details & Educational Purpose</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
+        <div class="empire-subcard" style="padding:14px;">
+          <h3 style="margin:0 0 6px;font-size:0.86rem;font-weight:700;color:var(--accent-2);" data-i18n="detailsCard1Title">Learn With AI</h3>
+          <p style="margin:0;font-size:0.78rem;color:var(--muted);line-height:1.5;" data-i18n="detailsCard1Text"></p>
+        </div>
+        <div class="empire-subcard" style="padding:14px;">
+          <h3 style="margin:0 0 6px;font-size:0.86rem;font-weight:700;color:var(--empire-color);" data-i18n="detailsCard2Title">Understand Web Exposure</h3>
+          <p style="margin:0;font-size:0.78rem;color:var(--muted);line-height:1.5;" data-i18n="detailsCard2Text"></p>
+        </div>
+        <div class="empire-subcard" style="padding:14px;">
+          <h3 style="margin:0 0 6px;font-size:0.86rem;font-weight:700;color:var(--success);" data-i18n="detailsCard3Title">Build Securely</h3>
+          <p style="margin:0;font-size:0.78rem;color:var(--muted);line-height:1.5;" data-i18n="detailsCard3Text"></p>
+        </div>
+        <div class="empire-subcard" style="padding:14px;">
+          <h3 style="margin:0 0 6px;font-size:0.86rem;font-weight:700;color:var(--accent);" data-i18n="detailsCard4Title">Fair Use Notice</h3>
+          <p style="margin:0;font-size:0.78rem;color:var(--muted);line-height:1.5;" data-i18n="detailsCard4Text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Empire Tech Support Footer Box -->
+    <footer class="empire-box footer-quote-box">
+      <span class="hud-tag">EMPIRE // SUPPORT</span>
+      <div id="footerQuoteText"></div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Scrollable Preview Modal -->
+  <div id="fullscreenModal" class="fullscreen-modal hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <span style="font-family:'Orbitron',sans-serif;font-size:0.86rem;color:#fff;">
+        <span class="empire-brand-token">Dark Empire</span> Fullscreen Scrollable Preview
+      </span>
+      <button id="closeFullscreenBtn" type="button" class="empire-btn empire-btn-primary">Close Fullscreen</button>
+    </div>
+    <iframe id="fullscreenFrame" scrolling="yes" style="flex:1;width:100%;height:100%;border:1px solid var(--accent);background:#fff;" sandbox="allow-same-origin allow-forms" title="Fullscreen Preview"></iframe>
+  </div>
+
+  <div id="toast" class="toast-box hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
