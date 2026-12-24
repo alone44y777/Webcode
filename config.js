@@ -4,7 +4,7 @@ window.DARK_EMPIRE_CONFIG = {
   footerQuote: "EMPIRE TECH ALWAYS SUPPORT YOU AND PROVIDE YOU FREE TOOLS INSHALLAH",
   apiEndpoint: "https://empire-web-code-checker-v-01.vercel.app/api/inspect",
   // Replace with your own direct logo URL (https://...) OR overwrite assets/logo.png in your GitHub repo
-  logoUrl: "assets/IMG-20260315-WA0033.jpg",
+  logoUrl: "https://dark-empire-web-code-extracter.vercel.app/assets/IMG-20260315-WA0033.jpg",
   defaultTheme: "black-red",
   defaultLanguage: "en",
   quickTargets: [
