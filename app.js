@@ -789,7 +789,10 @@
       el.previewFrame.style.height = state.tallPreview ? "1200px" : "700px";
       el.tallPreviewBtn.textContent = state.tallPreview ? "Normal: 700px" : "Tall: 1200px";
     });
-    el.toggleSettingsBtn.addEventListener("click", () => el.settingsPanel.classList.toggle("hidden"));
+        if (el.toggleSettingsBtn && el.settingsPanel) {
+      el.toggleSettingsBtn.addEventListener("click", () => el.settingsPanel.classList.toggle("hidden"));
+        }
+     
     el.resetApiBtn.addEventListener("click", () => { el.apiBase.value = CFG.apiEndpoint; showToast("API endpoint reset"); });
     el.deepToggleBtn.addEventListener("click", () => {
       state.deep = !state.deep;
